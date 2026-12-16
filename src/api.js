@@ -1,8 +1,8 @@
 export const API_URL = import.meta.env.VITE_API_URL || 'https://backend.cafetheaterfestival.nl';
 
 // Na het inloggen bewaren we het sessietoken van de backend, niet de pincode
-// (audit BE-S-01, 22-11-2026). Een tabblad van vóór die dag heeft nog een
-// pincode in de opslag; die gaat tijdens de overgang nog mee als header.
+// (audit BE-S-01, 22-11-2026). Een pincode die een tabblad van vóór die dag
+// nog bewaard had, opent sinds 16-12-2026 niets meer: alleen nog opruimen.
 const SESSIE_KEY = 'ctfprogrammeur_sessie_v1';
 const PINCODE_KEY = 'ctfprogrammeur_pincode_v1';
 
@@ -10,7 +10,7 @@ function lees(sleutel) {
     try { return sessionStorage.getItem(sleutel) || ''; } catch { return ''; }
 }
 export function isIngelogd() {
-    return !!(lees(SESSIE_KEY) || lees(PINCODE_KEY));
+    return !!lees(SESSIE_KEY);
 }
 export function bewaarSessie(sessie) {
     try {
@@ -25,12 +25,10 @@ export function vergeetSessie() {
     } catch { /* geen opslag */ }
 }
 
-/** De header waarmee de backend weet wie er is: sessietoken, of (oud tabblad) de pincode. */
+/** De header waarmee de backend weet wie er is: het sessietoken. */
 export function authHeaders() {
     const sessie = lees(SESSIE_KEY);
-    if (sessie) return { 'X-Portaal-Sessie': sessie };
-    const pin = lees(PINCODE_KEY);
-    return pin ? { 'X-Programmer-Pincode': pin } : {};
+    return sessie ? { 'X-Portaal-Sessie': sessie } : {};
 }
 
 // Event als de pincode niet meer geldt (401 met pincode, bijvoorbeeld na

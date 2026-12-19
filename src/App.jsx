@@ -125,7 +125,7 @@ export default function App() {
             <InstallPrompt t={t} />
             <NotificationToggle vapidPublicKey={vapid} lang={lang} t={t} />
 
-            {error && <div className="max-w-4xl mx-auto m-4 p-4 bg-red-50 text-red-700 rounded w-full">{error}</div>}
+            {error && <div className="max-w-4xl mx-auto m-4 p-4 bg-red-50 text-red-700 rounded-sm w-full">{error}</div>}
             {calendarMsg && (
                 <div className={`max-w-4xl mx-auto mt-4 px-4 w-full`}>
                     <div className={`p-3 rounded-lg text-sm ${calendarMsg === 'connected' ? 'bg-green-50 text-green-700' : 'bg-amber-50 text-amber-800'}`}>
@@ -138,7 +138,7 @@ export default function App() {
                 <div className="text-center text-gray-500 py-12">{t.loading}</div>
             ) : !selectedId ? (
                 <main className={`flex-1 ${page === 'agenda' ? 'max-w-6xl' : 'max-w-4xl'} w-full mx-auto px-4 py-6`}>
-                    <div className="flex rounded-lg bg-white border shadow-sm overflow-hidden mb-5">
+                    <div className="flex rounded-lg bg-white border shadow-xs overflow-hidden mb-5">
                         <button onClick={() => setPage('makers')} className={`flex-1 px-4 py-2.5 text-sm font-medium ${page === 'makers' ? 'bg-ctf-primary text-white' : 'text-gray-600 hover:bg-gray-50'}`}>{t.page_makers}</button>
                         <button onClick={() => setPage('overview')} className={`flex-1 px-4 py-2.5 text-sm font-medium ${page === 'overview' ? 'bg-ctf-primary text-white' : 'text-gray-600 hover:bg-gray-50'}`}>{t.page_overview}</button>
                         <button onClick={() => setPage('agenda')} className={`flex-1 px-4 py-2.5 text-sm font-medium ${page === 'agenda' ? 'bg-ctf-primary text-white' : 'text-gray-600 hover:bg-gray-50'}`}>{t.page_agenda}</button>
@@ -157,7 +157,7 @@ export default function App() {
             ) : (
                 <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-5">
                     <div className="flex items-center gap-3 mb-4">
-                        <button onClick={() => setDrawer(true)} className="flex items-center gap-2 bg-white border rounded-lg px-3 py-2 shadow-sm hover:bg-gray-50">
+                        <button onClick={() => setDrawer(true)} className="flex items-center gap-2 bg-white border rounded-lg px-3 py-2 shadow-xs hover:bg-gray-50">
                             <span className="text-ctf-primary">☰</span>
                             <span className="text-sm font-semibold text-gray-800">{selectedMaker?.title || t.maker}</span>
                             <span className="text-xs text-gray-400">{t.switch_maker}</span>
@@ -250,7 +250,7 @@ function KijkKnop({ performanceId, t }) {
     };
     return (
         <button onClick={open} disabled={bezig} title={t.kijk_uitleg}
-            className="ml-auto text-sm text-ctf-primary bg-white border border-ctf-primary/30 rounded-lg px-3 py-2 shadow-sm hover:bg-ctf-primary/5 disabled:opacity-50 whitespace-nowrap">
+            className="ml-auto text-sm text-ctf-primary bg-white border border-ctf-primary/30 rounded-lg px-3 py-2 shadow-xs hover:bg-ctf-primary/5 disabled:opacity-50 whitespace-nowrap">
             👀 {t.kijk_knop}
         </button>
     );
@@ -315,7 +315,7 @@ function MakerKaart({ maker, onSelect, t }) {
     };
 
     return (
-        <div className="bg-white rounded-xl shadow-sm hover:shadow-md transition">
+        <div className="bg-white rounded-xl shadow-xs hover:shadow-md transition">
             <button onClick={() => onSelect(maker.performance_id)} className="w-full text-left p-4 pb-2">
                 <div className="font-semibold">{maker.title}</div>
                 {maker.company && <div className="text-sm text-gray-500 mt-0.5">{maker.company}</div>}
@@ -408,7 +408,7 @@ function CalendarPanel({ lang, t }) {
     if (status === null) return null;
 
     return (
-        <div className="bg-white rounded-xl shadow-sm p-4 border-l-4 border-ctf-primary">
+        <div className="bg-white rounded-xl shadow-xs p-4 border-l-4 border-ctf-primary">
             <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                     <div className="font-semibold flex items-center gap-2">📅 {t.cal_title}</div>
@@ -420,12 +420,12 @@ function CalendarPanel({ lang, t }) {
                 </div>
                 {!status.connected ? (
                     <button onClick={connect} disabled={busy === 'connect'}
-                        className="whitespace-nowrap bg-ctf-primary text-white text-sm px-4 py-2 rounded font-medium hover:bg-ctf-primary/90 disabled:opacity-50">
+                        className="whitespace-nowrap bg-ctf-primary text-white text-sm px-4 py-2 rounded-sm font-medium hover:bg-ctf-primary/90 disabled:opacity-50">
                         {busy === 'connect' ? t.loading : t.cal_connect}
                     </button>
                 ) : (
                     <button onClick={sync} disabled={busy === 'sync'}
-                        className="whitespace-nowrap bg-ctf-primary text-white text-sm px-4 py-2 rounded font-medium hover:bg-ctf-primary/90 disabled:opacity-50">
+                        className="whitespace-nowrap bg-ctf-primary text-white text-sm px-4 py-2 rounded-sm font-medium hover:bg-ctf-primary/90 disabled:opacity-50">
                         {busy === 'sync' ? t.cal_syncing : `↻ ${t.cal_sync_now}`}
                     </button>
                 )}
@@ -435,7 +435,7 @@ function CalendarPanel({ lang, t }) {
                 <div className="mt-3 p-3 rounded-lg bg-amber-50 text-amber-900 text-sm flex flex-wrap items-center justify-between gap-3">
                     <span className="min-w-0 flex-1">{t.cal_opnieuw}</span>
                     <button onClick={connect} disabled={busy === 'connect'}
-                        className="whitespace-nowrap bg-ctf-primary text-white text-sm px-3 py-1.5 rounded font-medium hover:bg-ctf-primary/90 disabled:opacity-50">
+                        className="whitespace-nowrap bg-ctf-primary text-white text-sm px-3 py-1.5 rounded-sm font-medium hover:bg-ctf-primary/90 disabled:opacity-50">
                         {busy === 'connect' ? t.loading : t.cal_opnieuw_knop}
                     </button>
                 </div>
@@ -468,7 +468,7 @@ function OverviewCard({ m, onSelect, lang, t }) {
     const bezoeken = (m.proposals || []).filter(p => p.status !== 'rejected');
 
     return (
-        <div className="bg-white rounded-xl shadow-sm p-4">
+        <div className="bg-white rounded-xl shadow-xs p-4">
             <div className="flex items-start justify-between gap-3">
                 <button onClick={() => onSelect(m.performance_id)} className="text-left min-w-0">
                     <div className="font-semibold hover:text-ctf-primary">{m.title}</div>
@@ -530,7 +530,7 @@ function MakerList({ makers, selectedId, onSelect, t }) {
 
 function Header({ lang, setLang, onLogout, t, name }) {
     return (
-        <header className="bg-ctf-primary text-white shadow">
+        <header className="bg-ctf-primary text-white shadow-sm">
             <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
                 <div>
                     <h1 className="text-xl md:text-2xl font-bold">{name ? `${t.welcome}, ${name}` : t.title}</h1>
@@ -538,7 +538,7 @@ function Header({ lang, setLang, onLogout, t, name }) {
                 </div>
                 <div className="flex items-center gap-2">
                     <LangSwitch lang={lang} setLang={setLang} />
-                    <button onClick={onLogout} className="text-xs px-3 py-1.5 bg-white/15 hover:bg-white/25 rounded">{t.logout}</button>
+                    <button onClick={onLogout} className="text-xs px-3 py-1.5 bg-white/15 hover:bg-white/25 rounded-sm">{t.logout}</button>
                 </div>
             </div>
         </header>
@@ -580,7 +580,7 @@ function LoginScreen({ onLogin, lang, setLang, error }) {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-ctf-primary/20 to-purple-100">
+        <div className="min-h-screen flex items-center justify-center px-4 bg-linear-to-br from-ctf-primary/20 to-purple-100">
             <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
                 <div className="flex justify-end mb-4"><LangSwitch lang={lang} setLang={setLang} /></div>
                 <h1 className="text-2xl font-bold text-ctf-primary">{t.title}</h1>
@@ -588,13 +588,13 @@ function LoginScreen({ onLogin, lang, setLang, error }) {
                 <p className="text-sm text-gray-600 mb-4">{t.login_intro}</p>
                 <form onSubmit={submit} className="space-y-3">
                     <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t.name}
-                           className="w-full border rounded p-3 focus:outline-none focus:ring-2 focus:ring-ctf-primary/40" autoFocus />
+                           className="w-full border rounded-sm p-3 focus:outline-hidden focus:ring-2 focus:ring-ctf-primary/40" autoFocus />
                     <input type="text" inputMode="numeric" pattern="[0-9]*" maxLength={6} value={pin}
                            onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder={t.pincode}
-                           className="w-full border rounded p-3 text-center text-2xl tracking-[0.5em] font-mono focus:outline-none focus:ring-2 focus:ring-ctf-primary/40" />
+                           className="w-full border rounded-sm p-3 text-center text-2xl tracking-[0.5em] font-mono focus:outline-hidden focus:ring-2 focus:ring-ctf-primary/40" />
                     {error && <p className="text-sm text-red-600">{error}</p>}
                     <button type="submit" disabled={busy || !name.trim() || pin.length < 6}
-                            className="w-full bg-ctf-primary text-white py-2.5 rounded font-medium hover:bg-ctf-primary/90 disabled:opacity-50">{t.login}</button>
+                            className="w-full bg-ctf-primary text-white py-2.5 rounded-sm font-medium hover:bg-ctf-primary/90 disabled:opacity-50">{t.login}</button>
                 </form>
             </div>
         </div>
@@ -613,12 +613,12 @@ function TekstTab({ detail, performanceId, onSaved, t }) {
     };
 
     return (
-        <div className="bg-white rounded-xl shadow-sm p-5 space-y-3">
+        <div className="bg-white rounded-xl shadow-xs p-5 space-y-3">
             <p className="text-sm text-gray-600">{t.tekst_intro}</p>
             <textarea value={text} onChange={(e) => { setText(e.target.value); setSaved(false); }} rows={10}
                       placeholder={t.tekst_placeholder} className="w-full border rounded-lg p-3 text-sm" />
             <div className="flex items-center gap-3">
-                <button onClick={save} disabled={saving} className="bg-ctf-primary text-white px-4 py-2 rounded font-medium hover:bg-ctf-primary/90 disabled:opacity-50">{t.save}</button>
+                <button onClick={save} disabled={saving} className="bg-ctf-primary text-white px-4 py-2 rounded-sm font-medium hover:bg-ctf-primary/90 disabled:opacity-50">{t.save}</button>
                 {saved && <span className="text-sm text-green-600">{t.saved}</span>}
             </div>
         </div>
@@ -652,7 +652,7 @@ function MeeloopTab({ detail, reload, lang, t }) {
         <section className="space-y-3">
             <p className="text-sm text-gray-600">{t.ag_mee_uitleg}</p>
             {bezoeken.length === 0 ? <EmptyState text={t.ag_mee_geen} /> : (
-                <div className="bg-white rounded-xl shadow-sm divide-y">
+                <div className="bg-white rounded-xl shadow-xs divide-y">
                     {bezoeken.map(p => (
                         <div key={p.id} className="p-4 flex items-start justify-between gap-3">
                             <div className="min-w-0">
@@ -716,7 +716,7 @@ function HoofdRepetitiesTab({ detail, performanceId, reload, lang, t }) {
                 {rehearsals.length === 0 ? (
                     <EmptyState text={t.rehearsals_none} />
                 ) : (
-                    <div className="bg-white rounded-xl shadow-sm divide-y">
+                    <div className="bg-white rounded-xl shadow-xs divide-y">
                         {rehearsals.map(r => (
                             <div key={r.id} className="p-4 flex items-start justify-between gap-3">
                                 <div className="min-w-0">
@@ -732,25 +732,25 @@ function HoofdRepetitiesTab({ detail, performanceId, reload, lang, t }) {
 
             <section>
                 <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">{t.propose_title}</h3>
-                <form onSubmit={send} className="bg-white rounded-xl shadow-sm p-4 space-y-3">
+                <form onSubmit={send} className="bg-white rounded-xl shadow-xs p-4 space-y-3">
                     <p className="text-sm text-gray-600">{t.propose_intro}</p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <label className="text-sm"><span className="block text-gray-600 mb-1">{t.date}</span>
-                            <input type="date" required value={form.date} onChange={e => setForm(f => ({ ...f, date: e.target.value }))} className="w-full p-2 border rounded" /></label>
+                            <input type="date" required value={form.date} onChange={e => setForm(f => ({ ...f, date: e.target.value }))} className="w-full p-2 border rounded-sm" /></label>
                         <label className="text-sm"><span className="block text-gray-600 mb-1">{t.start}</span>
-                            <input type="time" value={form.start} onChange={e => setForm(f => ({ ...f, start: e.target.value }))} className="w-full p-2 border rounded" /></label>
+                            <input type="time" value={form.start} onChange={e => setForm(f => ({ ...f, start: e.target.value }))} className="w-full p-2 border rounded-sm" /></label>
                         <label className="text-sm"><span className="block text-gray-600 mb-1">{t.end}</span>
-                            <input type="time" value={form.end} onChange={e => setForm(f => ({ ...f, end: e.target.value }))} className="w-full p-2 border rounded" /></label>
+                            <input type="time" value={form.end} onChange={e => setForm(f => ({ ...f, end: e.target.value }))} className="w-full p-2 border rounded-sm" /></label>
                     </div>
-                    <input type="text" value={form.note} onChange={e => setForm(f => ({ ...f, note: e.target.value }))} placeholder={t.note} className="w-full p-2 border rounded text-sm" />
-                    <button type="submit" disabled={busy} className="bg-ctf-primary text-white px-4 py-2 rounded font-medium hover:bg-ctf-primary/90 disabled:opacity-50">{t.send_proposal}</button>
+                    <input type="text" value={form.note} onChange={e => setForm(f => ({ ...f, note: e.target.value }))} placeholder={t.note} className="w-full p-2 border rounded-sm text-sm" />
+                    <button type="submit" disabled={busy} className="bg-ctf-primary text-white px-4 py-2 rounded-sm font-medium hover:bg-ctf-primary/90 disabled:opacity-50">{t.send_proposal}</button>
                 </form>
             </section>
 
             {proposals.length > 0 && (
                 <section>
                     <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">{t.proposals_title}</h3>
-                    <div className="bg-white rounded-xl shadow-sm divide-y">
+                    <div className="bg-white rounded-xl shadow-xs divide-y">
                         {proposals.map(p => (
                             <div key={p.id} className="p-4 flex items-start justify-between gap-3">
                                 <div className="min-w-0">
@@ -787,7 +787,7 @@ function ContactTab({ detail, t }) {
                     <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">{t.location_contact}</h3>
                     <div className="space-y-3">
                         {locs.map((l, i) => (
-                            <div key={i} className="bg-white rounded-xl shadow-sm p-4">
+                            <div key={i} className="bg-white rounded-xl shadow-xs p-4">
                                 <div className="font-semibold">{l.location}{l.city ? ` · ${l.city}` : ''}</div>
                                 {(l.location_phone || l.location_email) && (
                                     <div className="text-xs text-gray-600 mt-1 space-y-0.5">
@@ -807,7 +807,7 @@ function ContactTab({ detail, t }) {
 
 function PersonCard({ p }) {
     return (
-        <div className="bg-white rounded-xl shadow-sm p-4">
+        <div className="bg-white rounded-xl shadow-xs p-4">
             <div className="flex items-center gap-3">
                 {p.photo ? <img src={p.photo} alt={p.name} className="w-14 h-14 rounded-full object-cover" />
                     : <div className="w-14 h-14 rounded-full bg-ctf-primary/20 text-ctf-primary flex items-center justify-center font-bold">{(p.name || '?').slice(0, 1)}</div>}
@@ -849,14 +849,14 @@ function InstallPrompt({ t }) {
 
     if (!show) return null;
     return (
-        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-60 flex items-end sm:items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true">
             <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
                 <h2 className="text-lg font-bold text-ctf-primary">{t.install_title}</h2>
                 <p className="text-sm text-gray-600 mt-1">{t.install_intro}</p>
                 {platform === 'ios' ? (
                     <ol className="text-sm text-gray-700 mt-4 space-y-2 list-decimal list-inside"><li>{t.install_ios_1}</li><li>{t.install_ios_2}</li></ol>
                 ) : deferred ? (
-                    <button onClick={install} className="w-full mt-4 bg-ctf-primary text-white py-2.5 rounded font-medium hover:bg-ctf-primary/90">{t.install_button}</button>
+                    <button onClick={install} className="w-full mt-4 bg-ctf-primary text-white py-2.5 rounded-sm font-medium hover:bg-ctf-primary/90">{t.install_button}</button>
                 ) : (
                     <ol className="text-sm text-gray-700 mt-4 space-y-2 list-decimal list-inside"><li>{t.install_android_1}</li><li>{t.install_android_2}</li></ol>
                 )}
@@ -884,7 +884,7 @@ function NotificationToggle({ vapidPublicKey, lang, t }) {
             ) : (
                 <div className="bg-white border rounded-lg px-4 py-3 flex items-center justify-between gap-3">
                     <div className="text-sm text-gray-700">{t.notif_intro}</div>
-                    <button onClick={enable} disabled={busy} className="whitespace-nowrap bg-ctf-primary text-white text-sm px-3 py-1.5 rounded font-medium hover:bg-ctf-primary/90 disabled:opacity-50">{t.notif_enable}</button>
+                    <button onClick={enable} disabled={busy} className="whitespace-nowrap bg-ctf-primary text-white text-sm px-3 py-1.5 rounded-sm font-medium hover:bg-ctf-primary/90 disabled:opacity-50">{t.notif_enable}</button>
                 </div>
             )}
         </div>
@@ -892,5 +892,5 @@ function NotificationToggle({ vapidPublicKey, lang, t }) {
 }
 
 function EmptyState({ text }) {
-    return <div className="bg-white rounded-xl shadow-sm p-12 text-center text-gray-400">{text}</div>;
+    return <div className="bg-white rounded-xl shadow-xs p-12 text-center text-gray-400">{text}</div>;
 }

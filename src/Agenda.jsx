@@ -177,7 +177,7 @@ export default function Agenda({ items, loading, onReload, onOpenMaker, alleenMe
 
     return (
         <div className="space-y-4">
-            <div className="flex rounded-lg bg-white border shadow-sm overflow-hidden">
+            <div className="flex rounded-lg bg-white border shadow-xs overflow-hidden">
                 {['plannen', 'gepland'].map((s) => (
                     <button key={s} onClick={() => setStand(s)}
                         className={`flex-1 px-4 py-2 text-sm font-medium ${stand === s ? 'bg-ctf-primary text-white' : 'text-gray-600 hover:bg-gray-50'}`}>
@@ -188,7 +188,7 @@ export default function Agenda({ items, loading, onReload, onOpenMaker, alleenMe
             </div>
 
             {/* Makers aan en uit */}
-            <div className="bg-white rounded-xl shadow-sm p-3">
+            <div className="bg-white rounded-xl shadow-xs p-3">
                 <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide">{t.ag_makers}</span>
                     <span className="text-xs space-x-3">
@@ -243,7 +243,7 @@ export default function Agenda({ items, loading, onReload, onOpenMaker, alleenMe
 
             {/* Rooster */}
             {!isMaand && <>
-            <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
+            <div className="bg-white rounded-xl shadow-xs overflow-x-auto">
                 <div className="min-w-[720px]">
                     <div className="grid border-b" style={{ gridTemplateColumns: '3rem repeat(7, minmax(0, 1fr))' }}>
                         <div />
@@ -302,7 +302,7 @@ function MaandRooster({ maand, items, bezoekBij, stand, onKies, onDag, lang, t }
     const vandaagK = dagSleutel(new Date());
 
     return (
-        <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
+        <div className="bg-white rounded-xl shadow-xs overflow-x-auto">
             <div className="min-w-[720px]">
                 <div className="grid grid-cols-7 border-b">
                     {dagen.slice(0, 7).map((d) => (
@@ -316,7 +316,7 @@ function MaandRooster({ maand, items, bezoekBij, stand, onKies, onDag, lang, t }
                         const buiten = d.getMonth() !== maand.getMonth();
                         return (
                             <div key={k} className={`min-h-[104px] border-b border-r p-1 ${buiten ? 'bg-gray-50' : ''}`}>
-                                <button onClick={() => onDag(d)} className={`text-xs mb-0.5 px-1 rounded hover:bg-gray-100 ${k === vandaagK ? 'text-ctf-primary font-bold' : buiten ? 'text-gray-400' : 'text-gray-700'}`}>
+                                <button onClick={() => onDag(d)} className={`text-xs mb-0.5 px-1 rounded-sm hover:bg-gray-100 ${k === vandaagK ? 'text-ctf-primary font-bold' : buiten ? 'text-gray-400' : 'text-gray-700'}`}>
                                     {d.getDate()}
                                 </button>
                                 <div className="space-y-0.5">
@@ -324,7 +324,7 @@ function MaandRooster({ maand, items, bezoekBij, stand, onKies, onDag, lang, t }
                                         const vink = stand === 'plannen' && (e.soort === 'meeloop' ? e.ikMee : bezoekBij.has(e.id));
                                         return (
                                             <button key={`${e.soort}-${e.id}`} onClick={() => onKies(e)}
-                                                className={`w-full text-left text-[11px] leading-tight px-1 py-0.5 rounded border-l-4 truncate block ${e.maker.kleur.blok} ${vink ? 'ring-1 ring-green-600' : ''}`}>
+                                                className={`w-full text-left text-[11px] leading-tight px-1 py-0.5 rounded-sm border-l-4 truncate block ${e.maker.kleur.blok} ${vink ? 'ring-1 ring-green-600' : ''}`}>
                                                 {vink && '✓ '}<span className="opacity-75">{hhmm(e.start)}</span> {e.maker.titel}
                                             </button>
                                         );
@@ -368,7 +368,7 @@ function DagKolom({ dag, items, vanUur, uren, bezoekBij, stand, onKies, lang }) 
                 const met = (e.soort === 'repetitie' ? bezoek?.meelopers : e.meelopers) || [];
                 return (
                     <button key={`${e.soort}-${e.id}`} onClick={() => onKies(e)}
-                        className={`absolute rounded-md border-l-4 px-1.5 py-0.5 text-left overflow-hidden text-[11px] leading-tight shadow-sm hover:brightness-95 ${e.maker.kleur.blok} ${bezoek ? 'ring-2 ring-green-600' : ''}`}
+                        className={`absolute rounded-md border-l-4 px-1.5 py-0.5 text-left overflow-hidden text-[11px] leading-tight shadow-xs hover:brightness-95 ${e.maker.kleur.blok} ${bezoek ? 'ring-2 ring-green-600' : ''}`}
                         style={{ top, height: hoogte, left: `calc(${(baan / aantalBanen) * 100}% + 2px)`, width: `calc(${100 / aantalBanen}% - 4px)` }}>
                         <div className="font-semibold truncate">{bezoek && '✓ '}{e.maker.titel}</div>
                         <div className="truncate opacity-80">{hhmm(e.start)}{e.eind ? `–${hhmm(e.eind)}` : ''}</div>
@@ -473,11 +473,11 @@ function BlokDialoog({ item, bezoek, lopers, onSluit, onKlaar, onOpenMaker, lang
                     <form onSubmit={inplannen} className="space-y-3">
                         <div className="grid grid-cols-2 gap-3">
                             <label className="text-sm"><span className="block text-gray-600 mb-1">{t.start}</span>
-                                <input type="time" value={form.start} onChange={(e) => setForm((f) => ({ ...f, start: e.target.value }))} className="w-full p-2 border rounded" /></label>
+                                <input type="time" value={form.start} onChange={(e) => setForm((f) => ({ ...f, start: e.target.value }))} className="w-full p-2 border rounded-sm" /></label>
                             <label className="text-sm"><span className="block text-gray-600 mb-1">{t.end}</span>
-                                <input type="time" value={form.eind} onChange={(e) => setForm((f) => ({ ...f, eind: e.target.value }))} className="w-full p-2 border rounded" /></label>
+                                <input type="time" value={form.eind} onChange={(e) => setForm((f) => ({ ...f, eind: e.target.value }))} className="w-full p-2 border rounded-sm" /></label>
                         </div>
-                        <input type="text" value={form.note} onChange={(e) => setForm((f) => ({ ...f, note: e.target.value }))} placeholder={t.note} className="w-full p-2 border rounded text-sm" />
+                        <input type="text" value={form.note} onChange={(e) => setForm((f) => ({ ...f, note: e.target.value }))} placeholder={t.note} className="w-full p-2 border rounded-sm text-sm" />
                         <p className="text-xs text-gray-500">{t.ag_inplannen_uitleg}</p>
                         <button type="submit" disabled={bezig} className="w-full bg-ctf-primary text-white py-2.5 rounded-lg font-semibold hover:bg-ctf-primary/90 disabled:opacity-50">
                             {bezig ? t.loading : t.ag_langskomen}
